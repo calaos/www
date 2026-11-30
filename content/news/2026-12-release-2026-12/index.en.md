@@ -1,13 +1,12 @@
 ---
 title: "Calaos 2026.12: scheduled heating and rollback"
 slug: "calaos-2026-12"
-date: 2026-11-26
-draft: true
+date: 2026-11-30
 summary: "Calaos 2026.12 brings a weekly heating schedule right into the interface, and a way back to a previous Calaos OS version when an update goes wrong."
 description: "Calaos 2026.12: weekly schedule for thermostats and air conditioners, and Calaos OS rollback from the admin interface."
 ---
 
-Two additions in Calaos 2026.12, made for everyday life: heating that follows your week, and a safety net for updates.
+Calaos 2026.12 brings, for everyday life, heating that follows your week, a safety net for updates and a screen that turns off at night.
 
 ## Heating that follows your week
 
@@ -33,6 +32,29 @@ You first reboot on a snapshot **in trial mode**: nothing is kept on disk, and a
 ![Rescue mode: a banner warns that the system runs on a snapshot, with buttons to make the rollback permanent or go back to the normal system.](/media/rollback-rescue-en.webp)
 
 Mind that rolling back also restores your Calaos configuration. Set it aside before confirming; the [Rolling back](https://doc.calaos.fr/en/calaos_os/rollback/) page details the steps.
+
+## A screen that turns off at night
+
+Calaos rules get two new actions for remote_ui screens: `set_screensaver_timeout N` sets the screensaver delay in seconds, and `reset_screensaver_timeout` goes back to the value configured in the editor. A typical use: switch the screen off at night and back on in the morning, hands free.
+
+- `N` ranges from 0 to 86400 seconds; with `0`, the screensaver is disabled and the screen wakes up.
+- The value is kept when the server restarts.
+- The action is available in calaos-server 4.9.2 and in the rules editor of calaos_installer 4.9.0.
+
+## calaos_installer 4.9.0
+
+[Version 4.9.0](https://github.com/calaos/calaos_installer/releases/tag/v4.9.0) of the configuration editor is available for Windows, macOS and Linux (Flatpak). It brings:
+
+- the remote_ui screensaver actions in the rules editor;
+- editing of the weekly heating program, including offline;
+- KLF200 support;
+- a French interface;
+- the screen flashing console fixed on Windows, with a terminal font;
+- several Windows fixes and an improved administrator password prompt.
+
+## Calaos OS 2026.12
+
+The `calaos` 2026.12 meta-package brings these versions together: calaos-server 4.9.2 or later, calaos-home 4.6.2 or later, calaos-web-app 4.3.0 or later and calaos-container 1.10.0 or later. It is installed by the [calaos-build 4.5.2](https://github.com/calaos/calaos-build/releases/tag/4.5.2) image; an already installed box updates from the **Admin** tab.
 
 ## What's next
 
