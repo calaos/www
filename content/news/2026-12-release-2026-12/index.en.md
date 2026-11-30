@@ -48,9 +48,9 @@ Calaos rules get two new actions for remote_ui screens: `set_screensaver_timeout
 - the remote_ui screensaver actions in the rules editor;
 - editing of the weekly heating program, including offline;
 - KLF200 support;
-- a French interface;
+- the weekly heating program translated into French;
 - the screen flashing console fixed on Windows, with a terminal font;
-- several Windows fixes and an improved administrator password prompt.
+- several Windows fixes and the administrator password kept for the duration of the session.
 
 ## Calaos OS 2026.12
 

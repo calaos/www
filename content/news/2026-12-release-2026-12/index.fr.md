@@ -48,9 +48,9 @@ La [version 4.9.0](https://github.com/calaos/calaos_installer/releases/tag/v4.9.
 - les actions de screensaver des écrans remote_ui dans l'éditeur de règles ;
 - l'édition du programme horaire du chauffage, y compris hors ligne ;
 - la prise en charge du KLF200 ;
-- l'interface en français ;
+- le programme horaire du chauffage traduit en français ;
 - la console de flash des écrans corrigée sous Windows, avec une police de terminal ;
-- plusieurs correctifs Windows et une saisie du mot de passe administrateur améliorée.
+- plusieurs correctifs Windows et le mot de passe administrateur retenu le temps de la session.
 
 ## Calaos OS 2026.12
 
