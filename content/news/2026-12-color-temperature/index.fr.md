@@ -2,8 +2,8 @@
 title: "Température de couleur des lumières, partout"
 slug: "temperature-de-couleur"
 date: 2026-12-15
-summary: "Réglez le blanc chaud ou froid de vos lumières depuis le serveur, l'interface web, l'application mobile et les écrans remote_ui. Les lampes Zigbee retrouvent aussi leur état au redémarrage, les favoris affichent leur pièce, et plusieurs correctifs et mises à jour de sécurité sont inclus."
-description: "Température de couleur des lumières dans calaos-server 4.10.0, l'interface web, l'application mobile et les écrans remote_ui ; état des lampes Zigbee conservé ; installer Windows corrigé."
+summary: "Réglez le blanc chaud ou froid de vos lumières depuis le serveur, l'interface web, l'application mobile et les écrans remote_ui. Les lumières MQTT retrouvent aussi leur état au redémarrage du serveur, les favoris affichent leur pièce, et plusieurs correctifs et mises à jour de dépendances sont inclus."
+description: "Température de couleur des lumières dans calaos-server 4.10.0, l'interface web, l'application mobile et les écrans remote_ui ; état des lumières MQTT appris au redémarrage ; installer Windows corrigé."
 ---
 
 Cette mise à jour apporte le réglage de la **température de couleur** des lumières sur tous les écrans de Calaos, ainsi que plusieurs améliorations du quotidien. Il n'y a pas de nouvelle image Calaos OS cette fois : les paquets se mettent à jour sur une box déjà installée.
@@ -18,9 +18,9 @@ Les lumières qui savent régler leur blanc (ampoules Zigbee, lumières MQTT) pe
 
 La température de couleur demande calaos-server 4.10.0 : un écran ou une application plus récent face à un serveur plus ancien ignore simplement le réglage. Les pages [MQTT](https://doc.calaos.fr/fr/hardware/mqtt/) et [Zigbee](https://doc.calaos.fr/fr/hardware/zigbee/) de la documentation expliquent comment déclarer vos lumières.
 
-## Les lampes Zigbee retrouvent leur état
+## L'état des lumières MQTT au redémarrage
 
-Au redémarrage du serveur, Calaos relit maintenant l'état des lampes Zigbee au lieu de repartir de zéro : plus de faux événements qui déclenchent des règles au démarrage. Le paquet zigbee2mqtt passe en version 2.14.4 et conserve l'état des appareils.
+Au redémarrage du serveur, Calaos apprend maintenant l'état des lumières MQTT sans déclencher de faux événements ni de règles. Pour les lampes Zigbee, le paquet zigbee2mqtt 2.14.4 active la conservation de l'état (retain) sur les nouvelles installations ; une installation existante garde sa configuration actuelle.
 
 ## Favoris avec leur pièce
 
@@ -30,9 +30,9 @@ Dans l'application mobile, chaque favori affiche maintenant la pièce où se tro
 
 La version [4.9.2](https://github.com/calaos/calaos_installer/releases/tag/v4.9.2) de l'éditeur de configuration calaos_installer corrige un problème sous Windows.
 
-## Mises à jour de sécurité
+## Mises à jour des dépendances
 
-Les dépendances du serveur, de l'interface web et des workflows de construction ont été mises à jour, dont plusieurs correctifs de sécurité.
+Les dépendances du serveur et de l'interface web ont été mises à jour, dont la suppression d'une dépendance vulnérable (glob) de la page de debug du serveur. Les actions des workflows de construction sont désormais épinglées par commit.
 
 ## Les versions
 
@@ -49,7 +49,7 @@ Depuis l'onglet **Admin** de l'interface web, lancez la mise à jour. Si vous pr
 
     sudo apt update && sudo apt upgrade
 
-Les écrans remote_ui se mettent à jour par OTA. calaos_installer se télécharge sur la [page des versions](https://github.com/calaos/calaos_installer/releases/tag/v4.9.2).
+Les écrans remote_ui se mettent à jour par OTA depuis le serveur, une fois le paquet de firmware installé sur la box. calaos_installer se télécharge sur la [page des versions](https://github.com/calaos/calaos_installer/releases/tag/v4.9.2).
 
 ## Et maintenant
 

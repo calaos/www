@@ -2,8 +2,8 @@
 title: "Light color temperature, everywhere"
 slug: "color-temperature"
 date: 2026-12-15
-summary: "Set the warm or cool white of your lights from the server, the web interface, the mobile app and the remote_ui screens. Zigbee lamps also get their state back after a restart, favorites show their room, and several fixes and security updates are included."
-description: "Light color temperature in calaos-server 4.10.0, the web interface, the mobile app and remote_ui screens; Zigbee lamp state kept; Windows installer fixed."
+summary: "Set the warm or cool white of your lights from the server, the web interface, the mobile app and the remote_ui screens. MQTT lights also get their state back when the server restarts, favorites show their room, and several fixes and dependency updates are included."
+description: "Light color temperature in calaos-server 4.10.0, the web interface, the mobile app and remote_ui screens; MQTT light state learned at restart; Windows installer fixed."
 ---
 
 This update brings **color temperature** control for lights to every Calaos screen, along with several everyday improvements. There is no new Calaos OS image this time: packages update on an already installed box.
@@ -18,9 +18,9 @@ Lights that can tune their white (Zigbee bulbs, MQTT lights) can now be set from
 
 Color temperature requires calaos-server 4.10.0: a newer screen or app talking to an older server simply ignores the setting. The [MQTT](https://doc.calaos.fr/en/hardware/mqtt/) and [Zigbee](https://doc.calaos.fr/en/hardware/zigbee/) documentation pages explain how to declare your lights.
 
-## Zigbee lamps get their state back
+## Light state at restart
 
-When the server restarts, Calaos now reads the state of Zigbee lamps back instead of starting from scratch: no more false events triggering rules at startup. The zigbee2mqtt package moves to version 2.14.4 and keeps device state.
+When the server restarts, Calaos now learns the state of MQTT lights without firing fake events or rules. For Zigbee lamps, the zigbee2mqtt 2.14.4 package turns on state retention (retain) on new installations; an existing installation keeps its current configuration.
 
 ## Favorites with their room
 
@@ -30,9 +30,9 @@ In the mobile app, each favorite now shows the room the device is in, which remo
 
 Version [4.9.2](https://github.com/calaos/calaos_installer/releases/tag/v4.9.2) of the calaos_installer configuration editor fixes a problem on Windows.
 
-## Security updates
+## Dependency updates
 
-Dependencies of the server, the web interface and the build workflows have been updated, including several security fixes.
+Dependencies of the server and the web interface have been updated, including the removal of a vulnerable dependency (glob) from the server's debug page. The build workflows' actions are now pinned by commit.
 
 ## Versions
 
@@ -49,7 +49,7 @@ From the **Admin** tab of the web interface, start the update. If you prefer the
 
     sudo apt update && sudo apt upgrade
 
-remote_ui screens update over the air. calaos_installer is available on the [releases page](https://github.com/calaos/calaos_installer/releases/tag/v4.9.2).
+remote_ui screens update over the air from the server, once the firmware package is installed on the box. calaos_installer is available on the [releases page](https://github.com/calaos/calaos_installer/releases/tag/v4.9.2).
 
 ## What's next
 
